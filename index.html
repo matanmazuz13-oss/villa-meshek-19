@@ -264,11 +264,17 @@
     <h2 class="h2 rv-in">בדיקת זמינות</h2>
     <p class="sub rv-in">בחרו תאריך הגעה ותאריך עזיבה</p>
     <div class="cal rv-in">
-      <div class="cal-nav">
-        <button class="cal-prev" aria-label="החודש הקודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-        <button class="cal-next" aria-label="החודש הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <ol class="cal-steps" aria-live="polite">
+        <li class="st-in"><span>1</span><b>תאריך הגעה</b><small>בחרו יום</small></li>
+        <li class="st-out"><span>2</span><b>תאריך עזיבה</b><small>בחרו יום</small></li>
+      </ol>
+      <div class="cal-body">
+        <div class="cal-nav">
+          <button class="cal-prev" aria-label="החודש הקודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="cal-next" aria-label="החודש הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        </div>
+        <div class="cal-months"></div>
       </div>
-      <div class="cal-months"></div>
       <div class="cal-legend"><span><i class="free"></i>פנוי</span><span><i class="busy"></i>המקום תפוס</span><span><i class="sel"></i>התאריכים שבחרתם</span></div>
       <div class="cal-sum" aria-live="polite"></div>
       <div class="cal-actions">

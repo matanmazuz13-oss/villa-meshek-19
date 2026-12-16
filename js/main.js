@@ -258,7 +258,7 @@ const cal = (() => {
       if (cin && cout && d > cin && d < cout) cls.push("mid");
       const dis = out || (busy && !canOut);
       const label = `${heDate(d)}${busy ? " – תפוס" : out ? "" : " – פנוי"}`;
-      h += `<button type="button" data-d="${d}" class="${cls.join(" ")}" ${dis ? "disabled" : ""} aria-label="${label}" aria-pressed="${d === cin || d === cout}">${i + 1}</button>`;
+      h += `<button type="button" data-d="${d}" class="${cls.join(" ")}" ${dis ? "disabled" : ""} aria-label="${label}" aria-pressed="${d === cin || d === cout}">${i + 1}${d === cin ? "<em>הגעה</em>" : d === cout ? "<em>עזיבה</em>" : ""}</button>`;
     }
     return h + "</div></div>";
   };
@@ -272,6 +272,12 @@ const cal = (() => {
     sum.innerHTML = !cin ? "" : !cout ? `הגעה: <b>${heDate(cin)}</b> · בחרו תאריך עזיבה`
       : `הגעה: <b>${heDate(cin)}</b> · עזיבה: <b>${heDate(cout)}</b> · ${n === 1 ? "לילה אחד" : n + " לילות"} · <span class="ok">פנוי</span>`;
     go.hidden = !(cin && cout); clr.hidden = !cin;
+    const stIn = $(".st-in", root), stOut = $(".st-out", root);
+    stIn.className = "st-in " + (cin ? "done" : "now");
+    stOut.className = "st-out " + (cout ? "done" : cin ? "now" : "");
+    $("small", stIn).textContent = cin ? heDate(cin) : "בחרו יום";
+    $("small", stOut).textContent = cout ? heDate(cout) : cin ? "עכשיו בחרו יום" : "בחרו יום";
+    root.classList.toggle("picking-out", !!(cin && !cout));
   };
   const set = (a, b) => {
     cin = a; cout = b;
@@ -283,8 +289,16 @@ const cal = (() => {
     const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return;
     const d = b.dataset.d;
     if (cin && !cout && d > cin && nightsFree(cin, d)) set(cin, d);
-    else if (!BUSY.has(d)) set(d, null);
+    else if (!BUSY.has(d)) { set(d, null); const st = $(".st-out", root); st.classList.remove("pulse"); void st.offsetWidth; st.classList.add("pulse"); }
   });
+  // preview the stay while choosing the day you leave
+  months.addEventListener("mouseover", (e) => {
+    const b = e.target.closest("button[data-d]");
+    $$(".pv", months).forEach((x) => x.classList.remove("pv"));
+    if (!b || !cin || cout || !b.classList.contains("can-out")) return;
+    $$("button[data-d]", months).forEach((x) => { if (x.dataset.d > cin && x.dataset.d <= b.dataset.d) x.classList.add("pv"); });
+  });
+  months.addEventListener("mouseleave", () => $$(".pv", months).forEach((x) => x.classList.remove("pv")));
   const step = (k) => { m += k * count(); while (m > 11) { m -= 12; y++; } while (m < 0) { m += 12; y--; } draw(); };
   $(".cal-prev", root).onclick = () => step(-1);
   $(".cal-next", root).onclick = () => step(1);
