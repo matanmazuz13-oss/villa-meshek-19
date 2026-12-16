@@ -8,7 +8,7 @@ const photo = (k) => `img/photos/${k}.jpg`;
 const BIZ = {
   phone: "054-420-0966",          // מגוגל מפות
   wa: "972544200966",             // לבדוק שיש וואטסאפ במספר
-  host: "גיא ונופר",
+  host: "המארחים",
   name: "וילה משק 19",
   lat: 33.0752399, lng: 35.2952091,   // מהסיכה בגוגל מפות
   reviewsUrl: "https://www.vila4u.com/%D7%95%D7%99%D7%9C%D7%95%D7%AA_%D7%91%D7%A6%D7%A4%D7%95%D7%9F/%D7%92%D7%9C%D7%99%D7%9C_%D7%9E%D7%A2%D7%A8%D7%91%D7%99/%D7%90%D7%91%D7%9F_%D7%9E%D7%A0%D7%97%D7%9D/%D7%95%D7%99%D7%9C%D7%94_%D7%9E%D7%A9%D7%A7_19/",
@@ -243,7 +243,7 @@ const cal = (() => {
   const now = new Date(), todayIso = iso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
   const first = todayIso > AVAIL.from ? todayIso : AVAIL.from, last = AVAIL.to;
   let y = +first.slice(0, 4), m = +first.slice(5, 7) - 1, cin = null, cout = null;
-  $(".cal-note", root).textContent = `הזמינות לפי לוח הזמינות של הוילה ב-Vila4u, עודכן ב-${heDate(AVAIL.updated)}. האישור הסופי מול גיא ונופר.`;
+  $(".cal-note", root).textContent = `הזמינות לפי לוח הזמינות של הוילה ב-Vila4u, עודכן ב-${heDate(AVAIL.updated)}. האישור הסופי מול המארחים.`;
   const count = () => (innerWidth <= 700 ? 1 : 2);
   const monthHtml = (yy, mm) => {
     const start = Date.UTC(yy, mm, 1), days = new Date(Date.UTC(yy, mm + 1, 0)).getUTCDate(), pad = new Date(start).getUTCDay();
@@ -313,7 +313,7 @@ function checkForm() {
   const a = $("#cin").value, b = $("#cout").value, warn = $(".form-warn");
   const bad = a && b && b > a && !nightsFree(a, b);
   warn.hidden = !bad;
-  if (bad) warn.textContent = "לפי לוח הזמינות חלק מהלילות בתאריכים האלה תפוסים – אפשר לשלוח בכל זאת ולשאול את גיא ונופר.";
+  if (bad) warn.textContent = "לפי לוח הזמינות חלק מהלילות בתאריכים האלה תפוסים – אפשר לשלוח בכל זאת ולשאול את המארחים.";
   return !bad;
 }
 ["#cin", "#cout"].forEach((id) => $(id).addEventListener("change", checkForm));
@@ -326,7 +326,7 @@ $(".form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
   const fmt = (v) => (v ? v.split("-").reverse().join(".") : "");
-  const lines = [`שלום ${BIZ.host}, אשמח לבדוק זמינות ב${BIZ.name}`];
+  const lines = [`שלום, אשמח לבדוק זמינות ב${BIZ.name}`];
   if (f.get("name")) lines.push("שם: " + f.get("name"));
   if (f.get("cin")) lines.push(`תאריכים: ${fmt(f.get("cin"))}${f.get("cout") ? " עד " + fmt(f.get("cout")) : ""}`);
   if (f.get("guests")) lines.push("מספר אורחים: " + f.get("guests"));
