@@ -598,3 +598,6 @@ body.cookie-open .book-float{opacity:0;pointer-events:none}
 .cal-body{position:relative}
 .cal .cal-nav{inset:0 0 auto}
 @media (max-width:700px){.cal .cal-nav{inset:0 4px auto}}
+/* a dismissed cookie notice must not keep catching taps (display:flex beats the hidden attribute) */
+.cookie[hidden]{display:none}
+.cookie:not(.in){pointer-events:none}
